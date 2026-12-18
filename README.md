@@ -7,8 +7,11 @@
 A fast top-10 word-frequency counter for Node.js 22: it reads the single
 input file, counts lowercase words separated by whitespace, and writes the
 ten most frequent words with their counts, highest count first and ties in
-ascending lexicographic order, keeping only the best ten instead of sorting
-every distinct word.
+ascending lexicographic order. It scans the raw bytes once, encodes short
+words as exact integers whose numeric order is lexicographic order, counts
+them in a flat open-addressing table with no per-word string allocation,
+uses an offset hash table over the input buffer when long words dominate,
+and keeps only the best ten instead of sorting every distinct word.
 
 ## Run it
 
